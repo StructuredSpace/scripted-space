@@ -1,0 +1,42 @@
+<section class="hero">
+<div class="wrap hero-grid">
+<img class="hero-logo" src="{{root}}assets/logo/logo-900.webp" alt="Scripted Space logo" width="900" height="900">
+<div class="hero-text">
+<h1>Space news, read out loud</h1>
+<p class="lead">Two AI voices read you the day's space and tech stories in 6 to 7 minutes. Once a month, I take over and talk to you myself.</p>
+{{latest_button}}
+<p class="apps">Or listen on <a href="{{spotify}}" rel="noopener">Spotify</a> or <a href="{{apple}}" rel="noopener">Apple Podcasts</a></p>
+</div>
+</div>
+</section>
+
+<section class="latest wrap">
+<a class="latest-cover" href="{{latest_link}}" tabindex="-1" aria-hidden="true">{{latest_cover}}</a>
+<div>
+<p class="meta"><time datetime="{{latest_iso}}">{{latest_date}}</time></p>
+<h2><a href="{{latest_link}}">{{latest_title}}</a></h2>
+<p>{{latest_notes}}</p>
+{{latest_round}}
+</div>
+</section>
+
+<section class="recent wrap">
+<h2>More episodes</h2>
+<ul class="rows">{{rows}}</ul>
+<p><a class="more" href="{{root}}episodes/">See all {{count}} episodes</a></p>
+</section>
+
+{{watch}}
+
+<section class="monthly">
+<div class="wrap">
+<h2>Once a month, it's really me</h2>
+<p class="lead">On the first Sunday of the month I switch off the AI and catch up with you in my own voice. The next one is on <time datetime="{{sunday_iso}}">{{sunday}}</time>.</p>
+<p><a class="button" href="{{spotify}}" rel="noopener">Follow on Spotify</a></p>
+</div>
+</section>
+
+<section class="letters wrap">
+<div><h2>Rather read it?</h2><p>The newsletter has the same stories, with a link to every source.</p><p><a class="more" href="{{root}}newsletter/">All newsletters</a></p>{{signup}}</div>
+{{letter}}
+</section>

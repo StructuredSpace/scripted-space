@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src https:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}
+<meta name="theme-color" content="#eddaa6">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:site_name" content="{{name}}">
+{{head}}
+<link rel="icon" href="{{root}}assets/logo/logo-32.png" type="image/png">
+<link rel="apple-touch-icon" href="{{root}}assets/logo/logo-180.png">
+<link rel="alternate" type="application/rss+xml" title="{{name}} podcast" href="{{feed}}">
+<link rel="alternate" type="application/rss+xml" title="{{name}} newsletter" href="{{root}}newsletter/feed.xml">
+<link rel="preload" href="{{root}}assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/site.css?v={{version}}">
+<script src="{{root}}assets/site.js?v={{version}}" defer></script>
+</head>
+<body class="{{kind}}">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="brand" href="{{root}}" aria-label="{{name}}, homepage"><img src="{{root}}assets/logo/logo-96.webp" alt="" width="48" height="48"><span>{{name}}</span></a>
+<nav aria-label="Main"><a href="{{root}}episodes/"{{at_episodes}}>Episodes</a>{{watch_nav}}<a href="{{root}}newsletter/"{{at_newsletter}}>Newsletter</a><a href="{{root}}about/"{{at_about}}>About</a></nav>
+</header>
+<main id="main" tabindex="-1">
+{{body}}
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div><p class="foot-name">{{name}}</p><p>A hobby podcast by {{host}}. The daily episodes are read by AI voices. The monthly one is me.</p></div>
+<ul class="foot-links">
+<li><a href="{{spotify}}" rel="noopener">Spotify</a></li>
+<li><a href="{{apple}}" rel="noopener">Apple Podcasts</a></li>
+{{youtube_foot}}
+<li><a href="{{feed}}" rel="noopener">RSS feed for other podcast apps</a></li>
+</ul>
+</div>
+</footer>
+<section id="player" class="player" aria-label="Podcast player" hidden>
+<input type="range" id="seek" min="0" max="100" value="0" step="1" aria-label="Position in the episode">
+<a class="player-cover" id="player-cover" tabindex="-1" aria-hidden="true"><img alt="" width="56" height="56"></a>
+<div class="player-text"><a id="player-title"></a><span id="player-time"></span></div>
+<div class="player-keys">
+<button type="button" id="back" aria-label="Back 15 seconds">&minus;15</button>
+<button type="button" id="toggle" class="play round" aria-label="Play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+<button type="button" id="forward" aria-label="Forward 30 seconds">+30</button>
+<button type="button" id="speed" aria-label="Speed, now 1 times">1&times;</button>
+</div>
+</section>
+<audio id="audio" preload="none"></audio>
+</body>
+</html>

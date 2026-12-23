@@ -1,0 +1,48 @@
+# Builds the website and puts it online. Runs on every change, and every hour to pick up new episodes and videos.
+name: Website
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: website
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "pillow>=11,<13"
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Build the pages
+        run: python build.py
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: online
+        uses: actions/deploy-pages@v5
+      - name: Keep a copy of the episode list
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save the newest episode list"
+          git pull --rebase --autostash
+          git push
