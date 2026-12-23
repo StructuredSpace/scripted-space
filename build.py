@@ -189,6 +189,13 @@ def add_covers(episodes):
             old.unlink()
 
 
+def plain_title(title):
+    """A YouTube title without its hashtags, extra spaces and the show's name in front."""
+    short = re.sub(r"\s+", " ", re.sub(r"(?<!\S)#\w+", "", title)).strip(" -|")
+    short = re.sub(rf"^{re.escape(CONFIG['name'])}\s*[-|:]\s*", "", short)
+    return short or title
+
+
 def read_videos():
     channel, saved, folder = CONFIG["youtube_channel_id"].strip(), HERE / "data" / "videos.json", HERE / "data" / "videos"
     if not re.fullmatch(r"UC[\w-]{22}", channel):
@@ -196,10 +203,10 @@ def read_videos():
     atom, media, yt = "{http://www.w3.org/2005/Atom}", "{http://search.yahoo.com/mrss/}", "{http://www.youtube.com/xml/schemas/2015}"
     try:
         feed, videos = ET.fromstring(download(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel}")), []
-        for entry in feed.findall(atom + "entry")[:6]:
+        for entry in feed.findall(atom + "entry")[:12]:
             number, link = entry.findtext(yt + "videoId"), entry.find(atom + "link").get("href")
             picture = entry.find(f"{media}group/{media}thumbnail")
-            videos.append({"title": entry.findtext(atom + "title"), "link": web(link), "date": entry.findtext(atom + "published")[:10],
+            videos.append({"title": plain_title(entry.findtext(atom + "title")), "link": web(link), "date": entry.findtext(atom + "published")[:10],
                            "picture": save_picture(picture.get("url"), number, folder, (480,))[0]})
         saved.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return videos
@@ -358,15 +365,16 @@ def main():
     letter = (f'<a class="letter" href="{R}newsletter/{issue["date"]}/"><span class="meta">{nice_date(issue["date"])}</span>'
               f'<strong>{esc(issue["title"])}</strong><span>{esc(issue["preview"])}</span><span class="go">Read this issue</span></a>') if issue else ""
 
-    def video_list():
+    def video_list(some):
         return '<ul class="videos">' + "".join(
             f'<li><a href="{esc(v["link"])}" rel="noopener"><img src="{R}videos/{v["picture"]}" alt="" width="480" height="270" loading="lazy">'
-            f'<strong>{esc(v["title"])}</strong><span class="meta">{nice_date(v["date"])}</span></a></li>' for v in videos) + "</ul>"
+            f'<strong>{esc(v["title"])}</strong><span class="meta">{nice_date(v["date"])}</span></a></li>' for v in some) + "</ul>"
 
     watch = ""
     if videos:
-        watch = (f'<section class="watch wrap"><h2>Watch</h2>{video_list()}'
-                 f'<p><a class="more" href="{esc(web(CONFIG["youtube_link"]) or "https://www.youtube.com/channel/" + CONFIG["youtube_channel_id"])}" rel="noopener">See the YouTube channel</a></p></section>')
+        channel = f'<a class="more" href="{esc(web(CONFIG["youtube_link"]) or "https://www.youtube.com/channel/" + CONFIG["youtube_channel_id"])}" rel="noopener">See the YouTube channel</a>'
+        watch = (f'<section class="watch wrap"><h2>Watch</h2>{video_list(videos[:3])}'
+                 f'<p><a class="more" href="{R}watch/">More videos</a></p></section>')
     values = {"root": R, "latest_title": esc(latest["title"]),
               "latest_button": play_button(latest, R, "Play the latest episode", "wide"),
               "latest_meta": f'{esc(latest["title"])}, {minutes(latest["seconds"])}', "latest_cover": cover(latest, R, 1, False),
@@ -401,7 +409,7 @@ def main():
         site.page(f"newsletter/{i['date']}/", f"{i['title']} | {CONFIG['name']}", i["preview"], fill(page("issue.html"), {
             "root": R, "title": esc(i["title"]), "iso": i["date"], "date": nice_date(i["date"]), "preview": esc(i["preview"]), "body": i["body"], "signup": signup}), "issue")
     if videos:
-        site.page("watch/", f"Watch | {CONFIG['name']}", f"Videos from {CONFIG['name']}.", f'<div class="wrap page-top"><h1>Watch</h1></div>{watch.replace("<h2>Watch</h2>", "")}', "watch-page")
+        site.page("watch/", f"Watch | {CONFIG['name']}", f"Videos from {CONFIG['name']}.", f'<div class="wrap page-top tight"><h1>Watch</h1></div><section class="watch wrap">{video_list(videos)}<p>{channel}</p></section>', "watch-page")
     lost = '<div class="wrap page-top lost"><h1>Lost in space</h1><p class="lead">There\'s no page at this address.</p><p><a class="button" href="{{root}}">Go to the homepage</a></p></div>'
     site.page("404.html", f"Page not found | {CONFIG['name']}", "This page doesn't exist.", lost, "missing", hidden=True)
     if SITE:  # the "not found" page can appear at any depth, so its links must be complete
@@ -411,6 +419,7 @@ def main():
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (OUT / "newsletter" / "feed.xml").write_text(newsletter_feed(issues), encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    Image.open(HERE / "assets" / "logo" / "logo-96.webp").save(OUT / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)])
     print(f"{len(episodes)} episodes, {len(issues)} newsletters, {len(videos)} videos, {len(site.pages)} pages. Newest: {episodes[0]['title']} ({episodes[0]['date']})")
 
 
