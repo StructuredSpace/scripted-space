@@ -266,7 +266,9 @@ def play_button(e, root, words="", kind="round"):
 def cover(e, root, size=1, lazy=True):
     source = f"{root}covers/{e['covers'][size]}" if e["covers"] else f"{root}assets/logo/logo-512.webp"
     side = 800 if size else 240
-    return f'<img src="{source}" alt="" width="{side}" height="{side}"{" loading=lazy" if lazy else ""} decoding="async">'
+    # in lists, a phone gets the small picture and a wide screen, where the cover is a big card, gets the large one
+    sharp = f' srcset="{source} 240w, {root}covers/{e["covers"][1]} 800w" sizes="(min-width:44rem) 18rem, 5rem"' if e["covers"] and not size else ""
+    return f'<img src="{source}"{sharp} alt="" width="{side}" height="{side}"{" loading=lazy" if lazy else ""} decoding="async">'
 
 
 def is_ai(e):
@@ -373,7 +375,7 @@ def main():
     watch = ""
     if videos:
         channel = f'<a class="more" href="{esc(web(CONFIG["youtube_link"]) or "https://www.youtube.com/channel/" + CONFIG["youtube_channel_id"])}" rel="noopener">See the YouTube channel</a>'
-        watch = (f'<section class="watch wrap"><h2>Watch</h2>{video_list(videos[:3])}'
+        watch = (f'<section class="block watch wrap"><h2>Watch</h2>{video_list(videos[:3])}'
                  f'<p><a class="more" href="{R}watch/">More videos</a></p></section>')
     values = {"root": R, "latest_title": esc(latest["title"]),
               "latest_button": play_button(latest, R, "Play the latest episode", "wide"),
@@ -409,8 +411,8 @@ def main():
         site.page(f"newsletter/{i['date']}/", f"{i['title']} | {CONFIG['name']}", i["preview"], fill(page("issue.html"), {
             "root": R, "title": esc(i["title"]), "iso": i["date"], "date": nice_date(i["date"]), "preview": esc(i["preview"]), "body": i["body"], "signup": signup}), "issue")
     if videos:
-        site.page("watch/", f"Watch | {CONFIG['name']}", f"Videos from {CONFIG['name']}.", f'<div class="wrap page-top tight"><h1>Watch</h1></div><section class="watch wrap">{video_list(videos)}<p>{channel}</p></section>', "watch-page")
-    lost = '<div class="wrap page-top lost"><h1>Lost in space</h1><p class="lead">There\'s no page at this address.</p><p><a class="button" href="{{root}}">Go to the homepage</a></p></div>'
+        site.page("watch/", f"Watch | {CONFIG['name']}", f"Videos from {CONFIG['name']}.", f'<section class="band"><div class="wrap"><h1>Watch</h1></div></section><section class="page watch wrap">{video_list(videos)}<p>{channel}</p></section>', "watch-page")
+    lost = '<section class="band"><div class="wrap"><h1>Lost in space</h1><p class="lead">There\'s no page at this address.</p></div></section><div class="wrap page lost"><p><a class="button" href="{{root}}">Go to the homepage</a></p></div>'
     site.page("404.html", f"Page not found | {CONFIG['name']}", "This page doesn't exist.", lost, "missing", hidden=True)
     if SITE:  # the "not found" page can appear at any depth, so its links must be complete
         file = OUT / "404.html"

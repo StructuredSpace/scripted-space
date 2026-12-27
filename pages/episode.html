@@ -1,10 +1,18 @@
-<article class="wrap page-top episode-page">
+<article>
+<header class="band">
+<div class="wrap episode-top">
 <div class="episode-cover">{{cover}}</div>
-<div class="prose">
+<div>
 <h1>{{title}}</h1>
 <p class="meta"><time datetime="{{iso}}">{{date}}</time> <span>{{length}}</span> {{tag}}</p>
 <p class="episode-keys">{{button}} {{spotify}}</p>
+</div>
+</div>
+</header>
+<div class="wrap page episode-body">
+<div class="prose">
 <div class="notes">{{notes}}</div>
 <nav class="around" aria-label="Other episodes">{{around}}</nav>
+</div>
 </div>
 </article>

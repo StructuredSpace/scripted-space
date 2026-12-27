@@ -88,6 +88,7 @@ async function go(url, back) {
     const page = new DOMParser().parseFromString(await reply.text(), 'text/html');
     if (!$('main', page)) throw new Error('not a page');
     for (const name of ['src', 'href', 'data-cover', 'data-page']) all(`[${name}]`, page).forEach(e => e.setAttribute(name, new URL(e.getAttribute(name), url).href));
+    all('[srcset]', page).forEach(e => { e.srcset = e.getAttribute('srcset').split(', ').map(s => { const [file, width] = s.split(' '); return new URL(file, url).href + ' ' + width; }).join(', '); });
     if (!back) history.pushState(null, '', url);
     document.title = page.title;
     const bar = document.body.classList.contains('playing-bar');

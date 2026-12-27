@@ -7,7 +7,7 @@
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 {{robots}}
-<meta name="theme-color" content="#eddaa6">
+<meta name="theme-color" content="#18004a">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:site_name" content="{{name}}">
@@ -16,28 +16,31 @@
 <link rel="apple-touch-icon" href="{{root}}assets/logo/logo-180.png">
 <link rel="alternate" type="application/rss+xml" title="{{name}} podcast" href="{{feed}}">
 <link rel="alternate" type="application/rss+xml" title="{{name}} newsletter" href="{{root}}newsletter/feed.xml">
-<link rel="preload" href="{{root}}assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}assets/fonts/unbounded-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}assets/site.css?v={{version}}">
 <script src="{{root}}assets/site.js?v={{version}}" defer></script>
 </head>
 <body class="{{kind}}">
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top wrap">
+<header class="top"><div class="wrap">
 <a class="brand" href="{{root}}" aria-label="{{name}}, homepage"><img src="{{root}}assets/logo/logo-96.webp" alt="" width="48" height="48"><span>{{name}}</span></a>
 <nav aria-label="Main"><a href="{{root}}episodes/"{{at_episodes}}>Episodes</a>{{watch_nav}}<a href="{{root}}newsletter/"{{at_newsletter}}>Newsletter</a><a href="{{root}}about/"{{at_about}}>About</a></nav>
-</header>
+</div></header>
 <main id="main" tabindex="-1">
 {{body}}
 </main>
 <footer class="foot">
-<div class="wrap foot-grid">
-<div><p class="foot-name">{{name}}</p><p>A hobby podcast by {{host}}. The daily episodes are read by AI voices. The monthly one is me.</p></div>
+<div class="wrap">
+<p class="foot-name">{{name}}</p>
+<div class="foot-grid">
+<p>A hobby podcast by {{host}}. The daily episodes are read by AI voices. The monthly one is me.</p>
 <ul class="foot-links">
 <li><a href="{{spotify}}" rel="noopener">Spotify</a></li>
 <li><a href="{{apple}}" rel="noopener">Apple Podcasts</a></li>
 {{youtube_foot}}
 <li><a href="{{feed}}" rel="noopener">RSS feed for other podcast apps</a></li>
 </ul>
+</div>
 </div>
 </footer>
 <section id="player" class="player" aria-label="Podcast player" hidden>
