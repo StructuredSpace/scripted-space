@@ -15,4 +15,4 @@ This is the website of the Scripted Space podcast. GitHub builds it and hosts it
 
 **To see it on your own PC:** run `python build.py`, then `python -m http.server 4321 --directory public`, and open http://localhost:4321.
 
-The fonts are Unbounded (headings) and Kreon (everything else), both under the SIL Open Font License. The logo, the texts and the episodes belong to Abhishek M N.
+The fonts are Unbounded (headings) and Kreon (everything else), both under the SIL Open Font License. Their licences are next to them, in `assets/fonts/`. The logo, the texts and the episodes belong to Abhishek M N.
